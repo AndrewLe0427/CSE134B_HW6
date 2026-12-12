@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel = "stylesheet" type = "text/css" href = "styles.css">
+  <script src="form.js" defer></script>
+  <script src="theme.js"></script>
+  <script src="javascript.js"></script>
+  <title>Form with JS</title>
+</head>
+<body>
+    <header>
+        <nav>
+        <a href="index.html">Home</a>
+        <a href="background.html">Background</a>
+        <a href="experience.html">Experience</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+        <a href="experiments.html">Experiment</a>
+        <a href="form-no-js.html">Form without JS</a>
+        <a href="form-with-js.html">Form with JS</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Form with JS</h1>
+
+        <form id="contact-form" method="post" action = "https://httpbin.org/post">
+            <label for="name">Name (required, 1-100 characters):</label>
+            <input type="text" id="name" name="name" autocomplete="name" minlength="1"
+                        maxlength="100" aria-describedby="name-error" required>
+
+            <label for="email">Email (required):</label>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
+
+            <label for="comments">Comments (required, 10-1000 characters):</label>
+            <textarea id="comments" name="comments" minlength="10" 
+                        maxlength="1000" aria-describedby="comments-error char-info" required></textarea>
+
+            <section id="messages" hidden>
+                <h2>Messages</h2>
+                <ul id="error-area" aria-live="polite">
+                    <li id="name-error" hidden></li>
+                    <li id="email-error" hidden></li>
+                    <li id="comments-error" hidden></li>
+                </ul>
+
+                <p id="char-info"></p>
+            </section>
+
+            <input type="hidden" id="possible_bot" name="possible_bot" value="true">
+            <button type="submit">Submit</button>
+        </form>
+
+        <button type="button" id="toggle">Toggle</button>
+    </main>
+</body>
+</html>
