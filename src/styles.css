@@ -260,3 +260,80 @@ html-element-extension [role="status"]
     color: var(--panel-status, #1b6e2d);
     font-weight: bold;
 }
+
+github-projects 
+{
+    display: block;
+    padding: var(--space);
+    margin-block: var(--space);
+    background-color: var(--field-bg);
+    color: var(--text);
+    border: 1px solid var(--accent);
+    border-radius: 0.5rem;
+}
+
+github-projects li 
+{
+    margin-bottom: 1rem;
+}
+
+github-projects .repo-description 
+{
+    margin-top: 0.25rem;
+}
+
+github-projects[data-state="error"] [role="status"] 
+{
+    color: var(--invalid);
+}
+
+#toggle-repo-view[aria-pressed="true"] 
+{
+    background-color: var(--accent);
+    color: var(--link-hover);
+}
+
+#explorer-form 
+{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#explorer-form label 
+{
+  flex-basis: 100%;
+}
+
+#explorer-topic 
+{
+  width: 20rem;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem;
+  background: var(--field-bg);
+  color: var(--text);
+  border: 1px solid var(--field-border);
+}
+
+#explorer-results li 
+{
+  margin-block: 1rem;
+}
+
+#explorer-status 
+{
+  min-height: 1.5em;
+}
+
+#project-explorer[hidden], #project-explorer [hidden] 
+{
+  display: none !important;
+}
+
+#project-explorer :focus-visible 
+{
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}

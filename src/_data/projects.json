@@ -1,0 +1,40 @@
+[
+  {
+    "slug": "unix-shell",
+    "title": "Custom Unix-Style Shell",
+    "summary": "A shell written in C that supports interactive and batch execution.",
+    "description": "I built a Unix-style shell that reads user commands and executes programs using fork(), execvp(), and wait(). It also supports built-in commands and persistent command history.",
+    "technologies": ["C"],
+    "features": [
+      "Interactive and batch execution modes",
+      "Built-in cd, exit, and history commands",
+      "Whitespace-tolerant argument parsing",
+      "Error handling for process and file operations"
+    ]
+  },
+  {
+    "slug": "memory-allocator",
+    "title": "Simplified Memory Allocator",
+    "summary": "A custom memory allocator in C",
+    "description": "I implemented custom vmalloc and vmfree functions. The allocator uses block metadata to track available memory, selects suitable free blocks, and combines neighboring free blocks when memory is released.",
+    "technologies": ["C"],
+    "features": [
+      "Best-fit allocation policy",
+      "Block header and footer metadata",
+      "16-byte aligned allocations",
+      "Splitting oversized free blocks"
+    ]
+  },
+  {
+    "slug": "basketball-game",
+    "title": "2-Player Basketball Shooting Game",
+    "summary": "An interactive two-player basketball game built with JavaScript.",
+    "description": "I built a two-player basketball shooting game that runs in the browser. The game includes a scoring system and supports interaction using either a mouse or a touchpad.",
+    "technologies": ["JavaScript"],
+    "features": [
+    "Two-player basketball shooting gameplay",
+    "A scoring system that tracks game results",
+    "Support for mouse and touchpad input"
+    ]
+    }
+]

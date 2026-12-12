@@ -1,0 +1,73 @@
+---
+layout: base.njk
+title: Projects
+permalink: projects/index.html
+---
+
+<h1>Projects</h1>
+
+<p>
+  Here is what I have done so far.
+</p>
+
+{% for project in projects %}
+  <article>
+    <h2>{{ project.title }}</h2>
+
+    <p>{{ project.summary }}</p>
+
+    <p>
+      <strong>Built with:</strong>
+      {{ project.technologies | join(", ") }}
+    </p>
+    <p>
+    <a href="{{ ('/projects/' + project.slug + '/') | url }}">
+        Read more
+    </a>
+    </p>
+  </article>
+{% endfor %}
+
+<section aria-labelledby="github-heading">
+  <h2 id="github-heading">Recent public repositories</h2>
+
+  <p>
+    Looking for a code sample? Browse up to six of my most recently
+    updated public GitHub repositories.
+  </p>
+
+  <p>
+    These repositories complement the project descriptions above.
+    Some projects described here may not have a public repository.
+  </p>
+
+  <p>
+  Turn on compact view to scan repository names without descriptions.
+</p>
+
+<button
+  type="button"
+  id="toggle-repo-view"
+  aria-controls="github-repositories"
+  aria-pressed="false"
+  hidden
+>
+  Compact view
+</button>
+
+<github-projects id="github-repositories">
+  <p>
+    Live repository details need JavaScript.
+    You can still read the project descriptions and use the
+    GitHub link below.
+  </p>
+</github-projects>
+
+<p>
+<a href="https://github.com/AndrewLe0427?tab=repositories">
+    Browse all my public repositories on GitHub
+</a>
+</p>
+</section>
+
+<script src="{{ '/github-projects.js' | url }}" defer></script>

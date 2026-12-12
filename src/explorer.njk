@@ -1,0 +1,91 @@
+---
+layout: base.njk
+title: Project Explorer
+permalink: explorer/index.html
+---
+
+<h1>Project Explorer</h1>
+
+<p>
+  Find a code sample by searching project titles, summaries, and technologies.
+  Try JavaScript, memory, or all.
+</p>
+
+<p>
+  <a href="{{ '/projects/' | url }}">
+    Browse the regular project collection
+  </a>
+</p>
+
+<noscript>
+  <p>
+    The interactive explorer needs JavaScript.
+    Use the project collection link above.
+  </p>
+</noscript>
+
+<div
+  id="project-explorer"
+  data-project-base="{{ '/projects/' | url }}"
+  hidden
+>
+  <p
+    id="explorer-status"
+    role="status"
+    aria-live="polite"
+  ></p>
+
+  <section
+    id="explorer-list-view"
+    aria-labelledby="explorer-heading"
+  >
+    <form
+      id="explorer-form"
+      action="{{ '/explorer/' | url }}"
+      method="get"
+    >
+      <label for="explorer-topic">Keyword or technology</label>
+
+      <input
+        id="explorer-topic"
+        name="topic"
+        type="search"
+        value="all"
+        required
+        maxlength="80"
+      >
+
+      <button id="explorer-submit" type="submit">
+        Find projects
+      </button>
+    </form>
+
+    <h2 id="explorer-heading" tabindex="-1">Projects</h2>
+
+    <p id="explorer-count"></p>
+
+    <ul id="explorer-results"></ul>
+  </section>
+
+  <section
+    id="explorer-detail-view"
+    aria-labelledby="explorer-detail-title"
+    hidden
+  >
+    <p>
+      <a id="explorer-back" href="#topic=all">
+        Back to results
+      </a>
+    </p>
+
+    <h2 id="explorer-detail-title" tabindex="-1"></h2>
+
+    <div id="explorer-detail-body"></div>
+  </section>
+</div>
+
+<script id="explorer-data" type="application/json">
+  {{ projects | jsonForScript | safe }}
+</script>
+
+<script src="{{ '/explorer.js' | url }}" defer></script>
